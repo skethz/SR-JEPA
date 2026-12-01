@@ -1,0 +1,187 @@
+{
+  "task": "srjepa_lightweight",
+  "model": "multiscale_srjepa",
+  "gpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "dist": false,
+  "scale": 1,
+  "n_channels": 3,
+  "path": {
+    "root": "runs",
+    "pretrained_state": null
+  },
+  "initialization": {
+    "from_scratch": true
+  },
+  "datasets": {
+    "train": {
+      "name": "DF2K",
+      "dataset_type": "multiscale_srjepa",
+      "dataroot_H": "data/DF2K/HR.lmdb",
+      "dataroot_L_X2": "data/DF2K/LR_X2.lmdb",
+      "dataroot_L_X3": "data/DF2K/LR_X3.lmdb",
+      "dataroot_L_X4": "data/DF2K/LR_X4.lmdb",
+      "io_backend": {
+        "type": "lmdb"
+      },
+      "scales": [
+        2,
+        3,
+        4
+      ],
+      "L_size": 64,
+      "aligned_H_size": 192,
+      "exclude_key_prefixes": [
+        "testsets/",
+        "validation/"
+      ],
+      "dataloader_batch_size_by_scale": {
+        "2": 32,
+        "3": 32,
+        "4": 32
+      },
+      "aligned_global_batch_size": 32,
+      "normal_steps_per_cycle": 9,
+      "dataloader_num_workers": 8,
+      "pin_memory": true,
+      "persistent_workers": true,
+      "prefetch_factor": 2,
+      "use_augmentation": true
+    }
+  },
+  "validation": {
+    "test_root": "data/benchmarks",
+    "benchmarks": [
+      "Set5"
+    ],
+    "test_initial": false
+  },
+  "netG": {
+    "net_type": "multiscale_srjepa",
+    "upscale": 1,
+    "in_chans": 3,
+    "img_size": 64,
+    "window_size": 16,
+    "img_range": 1,
+    "depths": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "embed_dim": 60,
+    "num_heads": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "mlp_ratio": 1,
+    "convffn_kernel_size": 5,
+    "psa_reduction": 2,
+    "upsampler": "pixelshuffledirect",
+    "resi_connection": "1conv",
+    "init_type": "default",
+    "init_bn_type": "uniform",
+    "init_gain": 1,
+    "historyattention": {
+      "enable": true,
+      "init_scale": 0,
+      "recent_bias": 6,
+      "num_groups": 6
+    },
+    "token_dictionary_attention": {
+      "enable": false,
+      "active": false,
+      "dictionary_size": 32,
+      "stages": [
+        2,
+        3,
+        4
+      ],
+      "init_gate": 0,
+      "attn_drop": 0,
+      "proj_drop": 0
+    },
+    "use_checkpoint": true,
+    "scale": 1
+  },
+  "objective": {
+    "scales": [
+      2,
+      3,
+      4
+    ],
+    "adapter_bottleneck": 64,
+    "pixel_loss_type": "l1",
+    "predictor": {
+      "predictor_type": "window_query",
+      "shared_across_scales": true,
+      "predictor_depth": 2,
+      "predictor_heads": 6,
+      "predictor_window_size": 4,
+      "predictor_mlp_ratio": 2
+    },
+    "sigreg_lambda": 0,
+    "ema_start": 0.996,
+    "ema_end": 0.9999,
+    "ema_foreach": true,
+    "jepa": {
+      "weight": 1,
+      "start_step": 500,
+      "ramp_steps": 1500,
+      "gradient_ratio_cap": 0.1,
+      "minimum_gradient_cosine": -0.1
+    }
+  },
+  "optimizer": {
+    "type": "hybrid_muon_adam",
+    "encoder_lr": 0.0002,
+    "reconstruction_lr": 0.0002,
+    "predictor_lr": 0.0002,
+    "schedule": "multistep",
+    "milestones": [
+      250000,
+      400000,
+      450000,
+      475000
+    ],
+    "gamma": 0.5,
+    "warmup_steps": 0,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "weight_decay": 0,
+    "foreach": true,
+    "muon_lr": 0.0002
+  },
+  "amp": {
+    "enable": true,
+    "dtype": "bf16"
+  },
+  "train": {
+    "manual_seed": 1234,
+    "total_iters": 500000,
+    "checkpoint_test": 0,
+    "checkpoint_save": 2000,
+    "checkpoint_print": 100,
+    "finite_check_interval": 100,
+    "clip_grad_norm": 1,
+    "save_initial": true,
+    "allow_tf32": false,
+    "cudnn_benchmark": true,
+    "float32_matmul_precision": "highest",
+    "torch_compile": {
+      "enable": false
+    }
+  }
+}

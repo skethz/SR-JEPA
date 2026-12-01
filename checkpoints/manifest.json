@@ -1,0 +1,28 @@
+{
+  "repository": "skethz/SR-JEPA",
+  "tag": "reference-checkpoints",
+  "checkpoints": [
+    {
+      "file": "srjepa_classical_sr.pth",
+      "config": "configs/srjepa-classical.json",
+      "bytes": 51145345,
+      "sha256": "b62c5083e1977a2316baaa062535bacf5f3641427f88ea6578eff146373ca5f7",
+      "scales": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "file": "srjepa_lightweight_sr.pth",
+      "config": "configs/srjepa-lightweight.json",
+      "bytes": 2956097,
+      "sha256": "cef5cbba2d98e8b4c3b09806e3639f15dd2d20433c1a4f09c4b33cc20d978073",
+      "scales": [
+        2,
+        3,
+        4
+      ]
+    }
+  ]
+}

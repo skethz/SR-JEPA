@@ -1,0 +1,70 @@
+{
+  "name": "srjepa-classical",
+  "netG": {
+    "net_type": "multiscale_srjepa",
+    "upscale": 1,
+    "in_chans": 3,
+    "img_size": 128,
+    "window_size": 64,
+    "img_range": 1,
+    "depths": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "embed_dim": 192,
+    "num_heads": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "mlp_ratio": 2,
+    "convffn_kernel_size": 5,
+    "psa_reduction": 4,
+    "upsampler": "pixelshuffle",
+    "resi_connection": "1conv",
+    "init_type": "default",
+    "init_bn_type": "uniform",
+    "init_gain": 1,
+    "historyattention": {
+      "enable": true,
+      "init_scale": 0,
+      "recent_bias": 6,
+      "num_groups": 6
+    },
+    "token_dictionary_attention": {
+      "enable": true,
+      "active": false,
+      "dictionary_size": 32,
+      "stages": [
+        4,
+        5,
+        6
+      ],
+      "init_gate": 0,
+      "attn_drop": 0,
+      "proj_drop": 0
+    },
+    "use_checkpoint": false
+  },
+  "objective": {
+    "scales": [
+      2,
+      3,
+      4
+    ],
+    "adapter_bottleneck": 64
+  },
+  "inference": {
+    "precision": "fp32",
+    "padding": "reflect",
+    "tile": 0,
+    "tile_overlap": 32
+  }
+}

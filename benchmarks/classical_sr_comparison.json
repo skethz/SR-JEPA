@@ -1,0 +1,1478 @@
+{
+  "source": "Recorded classical SR benchmark comparison",
+  "scales": [
+    2,
+    3,
+    4
+  ],
+  "datasets": [
+    "Set5",
+    "Set14",
+    "BSD100",
+    "Urban100",
+    "Manga109"
+  ],
+  "units": {
+    "parameters_m": "million parameters",
+    "flops_g": "GFLOPs",
+    "latency_ms": "ms",
+    "peak_memory_mib": "MiB",
+    "psnr": "dB"
+  },
+  "notes": [
+    "Multi-scale includes discrete-scale and arbitrary-scale methods; false means a separately pretrained model is required for each scale.",
+    "Unreported entries are represented by null.",
+    "Peak memory is reported in MiB, consistent with the profiling protocol."
+  ],
+  "rows": [
+    {
+      "scale": 2,
+      "method": "SwinIR",
+      "multi_scale": false,
+      "parameters_m": 11.8,
+      "flops_g": 102.7,
+      "latency_ms": 28.6,
+      "peak_memory_mib": 138.5,
+      "psnr": [
+        38.42,
+        34.46,
+        32.53,
+        33.81,
+        39.92
+      ],
+      "ssim": [
+        0.9623,
+        0.925,
+        0.9041,
+        0.9427,
+        0.9797
+      ]
+    },
+    {
+      "scale": 2,
+      "method": "CAT-A",
+      "multi_scale": false,
+      "parameters_m": 16.5,
+      "flops_g": 155.0,
+      "latency_ms": 83.7,
+      "peak_memory_mib": 281.5,
+      "psnr": [
+        38.51,
+        34.78,
+        32.59,
+        34.26,
+        40.1
+      ],
+      "ssim": [
+        0.9626,
+        0.9265,
+        0.9047,
+        0.944,
+        0.9805
+      ]
+    },
+    {
+      "scale": 2,
+      "method": "ART",
+      "multi_scale": false,
+      "parameters_m": 16.4,
+      "flops_g": 151.1,
+      "latency_ms": 46.0,
+      "peak_memory_mib": 170.9,
+      "psnr": [
+        38.56,
+        34.59,
+        32.58,
+        34.3,
+        40.24
+      ],
+      "ssim": [
+        0.9629,
+        0.9267,
+        0.9048,
+        0.9452,
+        0.9808
+      ]
+    },
+    {
+      "scale": 2,
+      "method": "HAT",
+      "multi_scale": false,
+      "parameters_m": 20.6,
+      "flops_g": 203.4,
+      "latency_ms": 48.1,
+      "peak_memory_mib": 273.1,
+      "psnr": [
+        38.63,
+        34.86,
+        32.62,
+        34.45,
+        40.26
+      ],
+      "ssim": [
+        0.963,
+        0.9274,
+        0.9053,
+        0.9466,
+        0.9809
+      ]
+    },
+    {
+      "scale": 2,
+      "method": "SRFormer",
+      "multi_scale": false,
+      "parameters_m": 10.4,
+      "flops_g": 103.2,
+      "latency_ms": 34.2,
+      "peak_memory_mib": 175.1,
+      "psnr": [
+        38.51,
+        34.44,
+        32.57,
+        34.09,
+        40.07
+      ],
+      "ssim": [
+        0.9627,
+        0.9253,
+        0.9046,
+        0.9449,
+        0.9802
+      ]
+    },
+    {
+      "scale": 2,
+      "method": "IPG",
+      "multi_scale": false,
+      "parameters_m": 18.1,
+      "flops_g": 273.6,
+      "latency_ms": 70.2,
+      "peak_memory_mib": 529.7,
+      "psnr": [
+        38.61,
+        34.73,
+        32.6,
+        34.48,
+        40.24
+      ],
+      "ssim": [
+        0.9632,
+        0.927,
+        0.9052,
+        0.9464,
+        0.981
+      ]
+    },
+    {
+      "scale": 2,
+      "method": "ATD",
+      "multi_scale": false,
+      "parameters_m": 21.8,
+      "flops_g": 258.5,
+      "latency_ms": 63.9,
+      "peak_memory_mib": 222.1,
+      "psnr": [
+        38.61,
+        34.92,
+        32.64,
+        34.73,
+        40.35
+      ],
+      "ssim": [
+        0.9629,
+        0.9275,
+        0.9054,
+        0.9476,
+        0.981
+      ]
+    },
+    {
+      "scale": 2,
+      "method": "MambaIR",
+      "multi_scale": false,
+      "parameters_m": 20.4,
+      "flops_g": 221.0,
+      "latency_ms": 44.1,
+      "peak_memory_mib": 248.7,
+      "psnr": [
+        38.57,
+        34.67,
+        32.58,
+        34.15,
+        40.28
+      ],
+      "ssim": [
+        0.9627,
+        0.9261,
+        0.9048,
+        0.9446,
+        0.9806
+      ]
+    },
+    {
+      "scale": 2,
+      "method": "MambaIRv2",
+      "multi_scale": false,
+      "parameters_m": 22.9,
+      "flops_g": 223.0,
+      "latency_ms": 81.2,
+      "peak_memory_mib": 223.4,
+      "psnr": [
+        38.65,
+        34.89,
+        32.62,
+        34.49,
+        40.42
+      ],
+      "ssim": [
+        0.9631,
+        0.9275,
+        0.9053,
+        0.9468,
+        0.981
+      ]
+    },
+    {
+      "scale": 2,
+      "method": "PFT",
+      "multi_scale": false,
+      "parameters_m": 19.6,
+      "flops_g": 183.5,
+      "latency_ms": 176.2,
+      "peak_memory_mib": 621.2,
+      "psnr": [
+        38.68,
+        35.0,
+        32.67,
+        34.9,
+        40.49
+      ],
+      "ssim": [
+        0.9635,
+        0.928,
+        0.9058,
+        0.949,
+        0.9815
+      ]
+    },
+    {
+      "scale": 2,
+      "method": "VDSR",
+      "multi_scale": true,
+      "parameters_m": 0.7,
+      "flops_g": 21.8,
+      "latency_ms": null,
+      "peak_memory_mib": null,
+      "psnr": [
+        37.53,
+        33.03,
+        31.9,
+        30.76,
+        null
+      ],
+      "ssim": [
+        0.9587,
+        0.9124,
+        0.896,
+        0.914,
+        null
+      ]
+    },
+    {
+      "scale": 2,
+      "method": "MDSR",
+      "multi_scale": true,
+      "parameters_m": 8.0,
+      "flops_g": 53.3,
+      "latency_ms": null,
+      "peak_memory_mib": null,
+      "psnr": [
+        38.11,
+        33.85,
+        32.29,
+        32.84,
+        null
+      ],
+      "ssim": [
+        0.9602,
+        0.9198,
+        0.9007,
+        0.9347,
+        null
+      ]
+    },
+    {
+      "scale": 2,
+      "method": "MS-LapSRN",
+      "multi_scale": true,
+      "parameters_m": 0.2,
+      "flops_g": 12.4,
+      "latency_ms": 4.5,
+      "peak_memory_mib": 44.3,
+      "psnr": [
+        37.78,
+        33.28,
+        32.05,
+        31.15,
+        37.78
+      ],
+      "ssim": [
+        0.96,
+        0.915,
+        0.898,
+        0.919,
+        0.976
+      ]
+    },
+    {
+      "scale": 2,
+      "method": "MDCN",
+      "multi_scale": true,
+      "parameters_m": 15.6,
+      "flops_g": 107.4,
+      "latency_ms": null,
+      "peak_memory_mib": null,
+      "psnr": [
+        38.19,
+        33.86,
+        32.32,
+        32.92,
+        39.09
+      ],
+      "ssim": [
+        0.9612,
+        0.9202,
+        0.9014,
+        0.9355,
+        0.978
+      ]
+    },
+    {
+      "scale": 2,
+      "method": "RDN-LIIF",
+      "multi_scale": true,
+      "parameters_m": 22.3,
+      "flops_g": 225.6,
+      "latency_ms": null,
+      "peak_memory_mib": null,
+      "psnr": [
+        38.17,
+        33.97,
+        32.32,
+        32.87,
+        null
+      ],
+      "ssim": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "scale": 2,
+      "method": "ArbRCAN",
+      "multi_scale": true,
+      "parameters_m": 16.9,
+      "flops_g": 128.5,
+      "latency_ms": 84.5,
+      "peak_memory_mib": 181.1,
+      "psnr": [
+        38.26,
+        34.09,
+        32.39,
+        33.14,
+        39.37
+      ],
+      "ssim": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "scale": 2,
+      "method": "RDN-LTE",
+      "multi_scale": true,
+      "parameters_m": 22.5,
+      "flops_g": 208.5,
+      "latency_ms": 20.0,
+      "peak_memory_mib": 225.6,
+      "psnr": [
+        38.23,
+        34.09,
+        32.36,
+        33.04,
+        null
+      ],
+      "ssim": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "scale": 2,
+      "method": "RDN-CiaoSR",
+      "multi_scale": true,
+      "parameters_m": 23.4,
+      "flops_g": 348.2,
+      "latency_ms": 25.3,
+      "peak_memory_mib": 1021.9,
+      "psnr": [
+        38.29,
+        34.22,
+        32.41,
+        33.3,
+        39.51
+      ],
+      "ssim": [
+        null,
+        null,
+        null,
+        0.938,
+        null
+      ]
+    },
+    {
+      "scale": 2,
+      "method": "RDN-SRNO",
+      "multi_scale": true,
+      "parameters_m": 22.8,
+      "flops_g": 206.4,
+      "latency_ms": 19.1,
+      "peak_memory_mib": 334.0,
+      "psnr": [
+        38.32,
+        34.27,
+        32.43,
+        33.33,
+        null
+      ],
+      "ssim": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "scale": 2,
+      "method": "RDN-GSASR",
+      "multi_scale": true,
+      "parameters_m": 41.2,
+      "flops_g": 628.0,
+      "latency_ms": 78.7,
+      "peak_memory_mib": 729.4,
+      "psnr": [
+        38.38,
+        34.16,
+        32.43,
+        33.53,
+        39.17
+      ],
+      "ssim": [
+        0.9621,
+        0.9226,
+        0.9029,
+        0.9406,
+        0.9784
+      ]
+    },
+    {
+      "scale": 2,
+      "method": "SR-JEPA",
+      "multi_scale": true,
+      "parameters_m": 12.3,
+      "flops_g": 120.7,
+      "latency_ms": 33.0,
+      "peak_memory_mib": 627.7,
+      "psnr": [
+        38.55,
+        34.83,
+        32.67,
+        34.79,
+        40.38
+      ],
+      "ssim": [
+        0.9627,
+        0.9273,
+        0.9057,
+        0.9484,
+        0.9808
+      ]
+    },
+    {
+      "scale": 3,
+      "method": "SwinIR",
+      "multi_scale": false,
+      "parameters_m": 11.9,
+      "flops_g": 104.2,
+      "latency_ms": 26.1,
+      "peak_memory_mib": 138.9,
+      "psnr": [
+        34.97,
+        30.93,
+        29.46,
+        29.75,
+        35.12
+      ],
+      "ssim": [
+        0.9318,
+        0.8534,
+        0.8145,
+        0.8826,
+        0.9537
+      ]
+    },
+    {
+      "scale": 3,
+      "method": "CAT-A",
+      "multi_scale": false,
+      "parameters_m": 16.6,
+      "flops_g": 156.5,
+      "latency_ms": 93.5,
+      "peak_memory_mib": 282.8,
+      "psnr": [
+        35.06,
+        31.04,
+        29.52,
+        30.12,
+        35.38
+      ],
+      "ssim": [
+        0.9326,
+        0.8538,
+        0.816,
+        0.8862,
+        0.9546
+      ]
+    },
+    {
+      "scale": 3,
+      "method": "ART",
+      "multi_scale": false,
+      "parameters_m": 16.6,
+      "flops_g": 152.7,
+      "latency_ms": 45.4,
+      "peak_memory_mib": 170.9,
+      "psnr": [
+        35.07,
+        31.02,
+        29.51,
+        30.1,
+        35.39
+      ],
+      "ssim": [
+        0.9325,
+        0.8541,
+        0.8159,
+        0.8871,
+        0.9548
+      ]
+    },
+    {
+      "scale": 3,
+      "method": "HAT",
+      "multi_scale": false,
+      "parameters_m": 20.8,
+      "flops_g": 205.0,
+      "latency_ms": 48.5,
+      "peak_memory_mib": 274.4,
+      "psnr": [
+        35.07,
+        31.08,
+        29.54,
+        30.23,
+        35.53
+      ],
+      "ssim": [
+        0.9329,
+        0.8555,
+        0.8167,
+        0.8896,
+        0.9552
+      ]
+    },
+    {
+      "scale": 3,
+      "method": "SRFormer",
+      "multi_scale": false,
+      "parameters_m": 10.6,
+      "flops_g": 104.9,
+      "latency_ms": 35.0,
+      "peak_memory_mib": 175.9,
+      "psnr": [
+        35.02,
+        30.94,
+        29.48,
+        30.04,
+        35.26
+      ],
+      "ssim": [
+        0.9323,
+        0.854,
+        0.8156,
+        0.8865,
+        0.9543
+      ]
+    },
+    {
+      "scale": 3,
+      "method": "IPG",
+      "multi_scale": false,
+      "parameters_m": 18.3,
+      "flops_g": 275.2,
+      "latency_ms": 72.9,
+      "peak_memory_mib": 530.6,
+      "psnr": [
+        35.1,
+        31.1,
+        29.53,
+        30.36,
+        35.53
+      ],
+      "ssim": [
+        0.9332,
+        0.8554,
+        0.8168,
+        0.8901,
+        0.9554
+      ]
+    },
+    {
+      "scale": 3,
+      "method": "ATD",
+      "multi_scale": false,
+      "parameters_m": 22.0,
+      "flops_g": 260.1,
+      "latency_ms": 63.4,
+      "peak_memory_mib": 223.0,
+      "psnr": [
+        35.11,
+        31.13,
+        29.57,
+        30.46,
+        35.63
+      ],
+      "ssim": [
+        0.933,
+        0.8556,
+        0.8176,
+        0.8917,
+        0.9558
+      ]
+    },
+    {
+      "scale": 3,
+      "method": "MambaIR",
+      "multi_scale": false,
+      "parameters_m": 20.6,
+      "flops_g": 222.6,
+      "latency_ms": 42.9,
+      "peak_memory_mib": 248.6,
+      "psnr": [
+        35.08,
+        30.99,
+        29.51,
+        29.93,
+        35.43
+      ],
+      "ssim": [
+        0.9323,
+        0.8536,
+        0.8157,
+        0.8841,
+        0.9546
+      ]
+    },
+    {
+      "scale": 3,
+      "method": "MambaIRv2",
+      "multi_scale": false,
+      "parameters_m": 23.1,
+      "flops_g": 224.5,
+      "latency_ms": 82.0,
+      "peak_memory_mib": 224.1,
+      "psnr": [
+        35.18,
+        31.12,
+        29.55,
+        30.28,
+        35.61
+      ],
+      "ssim": [
+        0.9334,
+        0.8557,
+        0.8169,
+        0.8905,
+        0.9556
+      ]
+    },
+    {
+      "scale": 3,
+      "method": "PFT",
+      "multi_scale": false,
+      "parameters_m": 19.8,
+      "flops_g": 185.0,
+      "latency_ms": 174.5,
+      "peak_memory_mib": 621.9,
+      "psnr": [
+        35.15,
+        31.16,
+        29.58,
+        30.56,
+        35.67
+      ],
+      "ssim": [
+        0.9333,
+        0.8561,
+        0.8178,
+        0.8931,
+        0.956
+      ]
+    },
+    {
+      "scale": 3,
+      "method": "VDSR",
+      "multi_scale": true,
+      "parameters_m": 0.7,
+      "flops_g": 49.0,
+      "latency_ms": null,
+      "peak_memory_mib": null,
+      "psnr": [
+        33.66,
+        29.77,
+        28.82,
+        27.14,
+        null
+      ],
+      "ssim": [
+        0.9213,
+        0.8314,
+        0.7976,
+        0.8279,
+        null
+      ]
+    },
+    {
+      "scale": 3,
+      "method": "MDSR",
+      "multi_scale": true,
+      "parameters_m": 8.0,
+      "flops_g": 54.8,
+      "latency_ms": null,
+      "peak_memory_mib": null,
+      "psnr": [
+        34.66,
+        30.44,
+        29.25,
+        28.79,
+        null
+      ],
+      "ssim": [
+        0.928,
+        0.8452,
+        0.8091,
+        0.8655,
+        null
+      ]
+    },
+    {
+      "scale": 3,
+      "method": "MS-LapSRN",
+      "multi_scale": true,
+      "parameters_m": 0.2,
+      "flops_g": 62.0,
+      "latency_ms": 7.1,
+      "peak_memory_mib": 78.1,
+      "psnr": [
+        34.06,
+        29.97,
+        28.93,
+        27.47,
+        32.68
+      ],
+      "ssim": [
+        0.924,
+        0.835,
+        0.802,
+        0.837,
+        0.939
+      ]
+    },
+    {
+      "scale": 3,
+      "method": "MDCN",
+      "multi_scale": true,
+      "parameters_m": 15.6,
+      "flops_g": 113.6,
+      "latency_ms": null,
+      "peak_memory_mib": null,
+      "psnr": [
+        34.69,
+        30.54,
+        29.26,
+        28.83,
+        34.17
+      ],
+      "ssim": [
+        0.9294,
+        0.847,
+        0.8095,
+        0.8662,
+        0.9485
+      ]
+    },
+    {
+      "scale": 3,
+      "method": "RDN-LIIF",
+      "multi_scale": true,
+      "parameters_m": 22.3,
+      "flops_g": 282.6,
+      "latency_ms": null,
+      "peak_memory_mib": null,
+      "psnr": [
+        34.68,
+        30.53,
+        29.26,
+        28.82,
+        null
+      ],
+      "ssim": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "scale": 3,
+      "method": "ArbRCAN",
+      "multi_scale": true,
+      "parameters_m": 16.9,
+      "flops_g": 129.0,
+      "latency_ms": 81.4,
+      "peak_memory_mib": 282.4,
+      "psnr": [
+        34.76,
+        30.64,
+        29.32,
+        28.98,
+        34.55
+      ],
+      "ssim": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "scale": 3,
+      "method": "RDN-LTE",
+      "multi_scale": true,
+      "parameters_m": 22.5,
+      "flops_g": 241.2,
+      "latency_ms": 25.0,
+      "peak_memory_mib": 311.3,
+      "psnr": [
+        34.72,
+        30.58,
+        29.3,
+        28.97,
+        null
+      ],
+      "ssim": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "scale": 3,
+      "method": "RDN-CiaoSR",
+      "multi_scale": true,
+      "parameters_m": 23.4,
+      "flops_g": 530.8,
+      "latency_ms": 39.4,
+      "peak_memory_mib": 1752.3,
+      "psnr": [
+        34.85,
+        30.65,
+        29.34,
+        29.17,
+        34.57
+      ],
+      "ssim": [
+        null,
+        null,
+        null,
+        0.871,
+        null
+      ]
+    },
+    {
+      "scale": 3,
+      "method": "RDN-SRNO",
+      "multi_scale": true,
+      "parameters_m": 22.8,
+      "flops_g": 239.4,
+      "latency_ms": 22.5,
+      "peak_memory_mib": 602.1,
+      "psnr": [
+        34.84,
+        30.71,
+        29.37,
+        29.14,
+        null
+      ],
+      "ssim": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "scale": 3,
+      "method": "RDN-GSASR",
+      "multi_scale": true,
+      "parameters_m": 41.2,
+      "flops_g": 628.0,
+      "latency_ms": 79.3,
+      "peak_memory_mib": 729.7,
+      "psnr": [
+        34.9,
+        30.74,
+        29.36,
+        29.35,
+        34.26
+      ],
+      "ssim": [
+        0.9313,
+        0.8511,
+        0.8131,
+        0.876,
+        0.9507
+      ]
+    },
+    {
+      "scale": 3,
+      "method": "SR-JEPA",
+      "multi_scale": true,
+      "parameters_m": 12.3,
+      "flops_g": 122.2,
+      "latency_ms": 29.3,
+      "peak_memory_mib": 627.9,
+      "psnr": [
+        35.07,
+        31.24,
+        29.61,
+        30.8,
+        35.82
+      ],
+      "ssim": [
+        0.9327,
+        0.8557,
+        0.8181,
+        0.8945,
+        0.9562
+      ]
+    },
+    {
+      "scale": 4,
+      "method": "SwinIR",
+      "multi_scale": false,
+      "parameters_m": 11.9,
+      "flops_g": 107.7,
+      "latency_ms": 27.6,
+      "peak_memory_mib": 139.7,
+      "psnr": [
+        32.92,
+        29.09,
+        27.92,
+        27.45,
+        32.03
+      ],
+      "ssim": [
+        0.9044,
+        0.795,
+        0.7489,
+        0.8254,
+        0.926
+      ]
+    },
+    {
+      "scale": 4,
+      "method": "CAT-A",
+      "multi_scale": false,
+      "parameters_m": 16.6,
+      "flops_g": 160.0,
+      "latency_ms": 84.9,
+      "peak_memory_mib": 282.1,
+      "psnr": [
+        33.08,
+        29.18,
+        27.99,
+        27.89,
+        32.39
+      ],
+      "ssim": [
+        0.9052,
+        0.796,
+        0.751,
+        0.8339,
+        0.9285
+      ]
+    },
+    {
+      "scale": 4,
+      "method": "ART",
+      "multi_scale": false,
+      "parameters_m": 16.5,
+      "flops_g": 156.1,
+      "latency_ms": 44.0,
+      "peak_memory_mib": 172.1,
+      "psnr": [
+        33.04,
+        29.16,
+        27.97,
+        27.77,
+        32.31
+      ],
+      "ssim": [
+        0.9051,
+        0.7958,
+        0.751,
+        0.8321,
+        0.9283
+      ]
+    },
+    {
+      "scale": 4,
+      "method": "HAT",
+      "multi_scale": false,
+      "parameters_m": 20.8,
+      "flops_g": 208.4,
+      "latency_ms": 48.9,
+      "peak_memory_mib": 274.2,
+      "psnr": [
+        33.04,
+        29.23,
+        28.0,
+        27.97,
+        32.48
+      ],
+      "ssim": [
+        0.9056,
+        0.7973,
+        0.7517,
+        0.8368,
+        0.9292
+      ]
+    },
+    {
+      "scale": 4,
+      "method": "SRFormer",
+      "multi_scale": false,
+      "parameters_m": 10.5,
+      "flops_g": 108.5,
+      "latency_ms": 33.0,
+      "peak_memory_mib": 176.2,
+      "psnr": [
+        32.93,
+        29.08,
+        27.94,
+        27.68,
+        32.21
+      ],
+      "ssim": [
+        0.9041,
+        0.7953,
+        0.7502,
+        0.8311,
+        0.9271
+      ]
+    },
+    {
+      "scale": 4,
+      "method": "IPG",
+      "multi_scale": false,
+      "parameters_m": 17.0,
+      "flops_g": 268.5,
+      "latency_ms": 58.6,
+      "peak_memory_mib": 522.9,
+      "psnr": [
+        33.15,
+        29.24,
+        27.99,
+        28.13,
+        32.53
+      ],
+      "ssim": [
+        0.9062,
+        0.7973,
+        0.7519,
+        0.8392,
+        0.93
+      ]
+    },
+    {
+      "scale": 4,
+      "method": "ATD",
+      "multi_scale": false,
+      "parameters_m": 22.0,
+      "flops_g": 263.5,
+      "latency_ms": 62.1,
+      "peak_memory_mib": 222.8,
+      "psnr": [
+        33.14,
+        29.25,
+        28.02,
+        28.22,
+        32.65
+      ],
+      "ssim": [
+        0.9061,
+        0.7976,
+        0.7524,
+        0.8414,
+        0.9308
+      ]
+    },
+    {
+      "scale": 4,
+      "method": "MambaIR",
+      "multi_scale": false,
+      "parameters_m": 20.6,
+      "flops_g": 226.0,
+      "latency_ms": 46.9,
+      "peak_memory_mib": 249.8,
+      "psnr": [
+        33.03,
+        29.2,
+        27.98,
+        27.68,
+        32.32
+      ],
+      "ssim": [
+        0.9046,
+        0.7961,
+        0.7503,
+        0.8287,
+        0.9272
+      ]
+    },
+    {
+      "scale": 4,
+      "method": "MambaIRv2",
+      "multi_scale": false,
+      "parameters_m": 23.1,
+      "flops_g": 228.0,
+      "latency_ms": 86.0,
+      "peak_memory_mib": 224.6,
+      "psnr": [
+        33.14,
+        29.23,
+        28.0,
+        27.89,
+        32.57
+      ],
+      "ssim": [
+        0.9057,
+        0.7975,
+        0.7511,
+        0.8344,
+        0.9295
+      ]
+    },
+    {
+      "scale": 4,
+      "method": "PFT",
+      "multi_scale": false,
+      "parameters_m": 19.8,
+      "flops_g": 188.5,
+      "latency_ms": 176.7,
+      "peak_memory_mib": 621.8,
+      "psnr": [
+        33.15,
+        29.29,
+        28.02,
+        28.2,
+        32.63
+      ],
+      "ssim": [
+        0.9065,
+        0.7978,
+        0.7527,
+        0.8412,
+        0.9306
+      ]
+    },
+    {
+      "scale": 4,
+      "method": "VDSR",
+      "multi_scale": true,
+      "parameters_m": 0.7,
+      "flops_g": 87.1,
+      "latency_ms": null,
+      "peak_memory_mib": null,
+      "psnr": [
+        31.35,
+        28.01,
+        27.29,
+        25.18,
+        null
+      ],
+      "ssim": [
+        0.8838,
+        0.7674,
+        0.7251,
+        0.7524,
+        null
+      ]
+    },
+    {
+      "scale": 4,
+      "method": "MDSR",
+      "multi_scale": true,
+      "parameters_m": 8.0,
+      "flops_g": 58.3,
+      "latency_ms": null,
+      "peak_memory_mib": null,
+      "psnr": [
+        32.5,
+        28.72,
+        27.72,
+        26.67,
+        null
+      ],
+      "ssim": [
+        0.8973,
+        0.7857,
+        0.7418,
+        0.8041,
+        null
+      ]
+    },
+    {
+      "scale": 4,
+      "method": "MS-LapSRN",
+      "multi_scale": true,
+      "parameters_m": 0.2,
+      "flops_g": 62.0,
+      "latency_ms": 7.2,
+      "peak_memory_mib": 78.4,
+      "psnr": [
+        31.74,
+        28.26,
+        27.43,
+        25.51,
+        29.54
+      ],
+      "ssim": [
+        0.889,
+        0.774,
+        0.731,
+        0.768,
+        0.897
+      ]
+    },
+    {
+      "scale": 4,
+      "method": "MDCN",
+      "multi_scale": true,
+      "parameters_m": 15.6,
+      "flops_g": 127.1,
+      "latency_ms": null,
+      "peak_memory_mib": null,
+      "psnr": [
+        32.48,
+        28.83,
+        27.74,
+        26.69,
+        31.1
+      ],
+      "ssim": [
+        0.8985,
+        0.7879,
+        0.7423,
+        0.8049,
+        0.9163
+      ]
+    },
+    {
+      "scale": 4,
+      "method": "RDN-LIIF",
+      "multi_scale": true,
+      "parameters_m": 22.3,
+      "flops_g": 362.5,
+      "latency_ms": null,
+      "peak_memory_mib": null,
+      "psnr": [
+        32.5,
+        28.8,
+        27.74,
+        26.68,
+        null
+      ],
+      "ssim": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "scale": 4,
+      "method": "ArbRCAN",
+      "multi_scale": true,
+      "parameters_m": 16.9,
+      "flops_g": 129.7,
+      "latency_ms": 86.1,
+      "peak_memory_mib": 424.3,
+      "psnr": [
+        32.55,
+        28.87,
+        27.76,
+        26.68,
+        31.36
+      ],
+      "ssim": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "scale": 4,
+      "method": "RDN-LTE",
+      "multi_scale": true,
+      "parameters_m": 22.5,
+      "flops_g": 287.0,
+      "latency_ms": 29.0,
+      "peak_memory_mib": 312.4,
+      "psnr": [
+        32.61,
+        28.88,
+        27.77,
+        26.81,
+        null
+      ],
+      "ssim": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "scale": 4,
+      "method": "RDN-CiaoSR",
+      "multi_scale": true,
+      "parameters_m": 23.4,
+      "flops_g": 786.5,
+      "latency_ms": 55.4,
+      "peak_memory_mib": 1753.3,
+      "psnr": [
+        32.66,
+        28.93,
+        27.83,
+        27.11,
+        31.57
+      ],
+      "ssim": [
+        null,
+        null,
+        null,
+        0.814,
+        null
+      ]
+    },
+    {
+      "scale": 4,
+      "method": "RDN-SRNO",
+      "multi_scale": true,
+      "parameters_m": 22.8,
+      "flops_g": 285.7,
+      "latency_ms": 27.5,
+      "peak_memory_mib": 976.0,
+      "psnr": [
+        32.69,
+        28.97,
+        27.83,
+        26.98,
+        null
+      ],
+      "ssim": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "scale": 4,
+      "method": "RDN-GSASR",
+      "multi_scale": true,
+      "parameters_m": 41.2,
+      "flops_g": 628.0,
+      "latency_ms": 76.8,
+      "peak_memory_mib": 730.1,
+      "psnr": [
+        32.83,
+        28.96,
+        27.84,
+        27.15,
+        31.31
+      ],
+      "ssim": [
+        0.9027,
+        0.7922,
+        0.7471,
+        0.8177,
+        0.9208
+      ]
+    },
+    {
+      "scale": 4,
+      "method": "SR-JEPA",
+      "multi_scale": true,
+      "parameters_m": 12.3,
+      "flops_g": 125.7,
+      "latency_ms": 30.6,
+      "peak_memory_mib": 628.2,
+      "psnr": [
+        33.06,
+        29.39,
+        28.1,
+        28.55,
+        32.87
+      ],
+      "ssim": [
+        0.9036,
+        0.7982,
+        0.7538,
+        0.8453,
+        0.9311
+      ]
+    }
+  ]
+}
