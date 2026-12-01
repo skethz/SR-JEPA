@@ -2,7 +2,7 @@
 
 ## Image preparation
 
-For classical benchmarks, modcrop each original HR image to dimensions divisible by the scale and generate LR with MATLAB `imresize(HR, 1/scale, 'bicubic')`. This convention is sensitive to interpolation, antialiasing, rounding, and border handling. The included MATLAB helper preserves the existing preparation operations:
+For classical benchmarks, modcrop each original HR image to dimensions divisible by the scale and generate LR with MATLAB `imresize(HR, 1/scale, 'bicubic')`:
 
 ```matlab
 addpath('tools');
@@ -15,11 +15,11 @@ The input directory contains `Set5`, `Set14`, `BSD100`, `Urban100`, and `Manga10
 
 The reference-checkpoint evaluation uses FP32, manual attention, TF32 off, batch one, and EMA weights. Classical and lightweight images are processed as whole images with no test-time augmentation. The model's native inference uses reflection padding to a window multiple and crops the output to exactly `H×scale` by `W×scale`.
 
-The release tool explicitly applies that padding, including safe extension for images smaller than a window. `--padding flip` provides flip-concatenation padding for protocols that require it. No ensemble or rescaling is silently applied.
+The inference tool handles images smaller than a window. `--padding flip` selects flip-concatenation padding.
 
 Predictions are clamped to [0,1], multiplied by 255, rounded, and converted to uint8. Metrics compare these saved image values with the matching HR reference. The Y conversion matches floating-point MATLAB `rgb2ycbcr`, followed by the single-precision conversion used in the reference evaluator. A border equal to the scale is removed from all sides. SSIM uses an 11×11 Gaussian window with σ=1.5; the reported dataset value is the mean of per-image scores.
 
-The reference score tables were computed with the recorded MATLAB evaluator. The Python helper uses the same Y/PSNR convention and standard Gaussian-window SSIM; small software/backend-dependent differences can remain.
+The score tables use MATLAB evaluation. The Python helper uses the same Y/PSNR convention and standard Gaussian-window SSIM; small software/backend-dependent differences can remain.
 
 Optional tiled inference averages overlapping predictions. Tiling changes boundary context and can change output pixels relative to whole-image inference.
 
@@ -33,4 +33,4 @@ Operation counts use fvcore, with FLOPs reported as twice the counted MACs. Unsu
 
 Runtime profiling uses CUDA, FP32, TF32 off, batch one, and the requested LR input size. Three fresh processes each perform 50 warm-up and 200 CUDA-event-timed iterations. The default report selects the run with median mean latency and gives peak allocated CUDA memory from that same run. The JSON preserves all runs and environment metadata.
 
-The [recorded comparison](../benchmarks/classical_sr_comparison.json) provides the reference measurements. This packaged implementation uses bounded attention-mask caches; hardware, caching, library versions, and concurrent load can change measured latency and memory. Measurements on other systems may differ from the recorded GH200 values.
+The [benchmark data](../benchmarks/classical_sr_comparison.json) contains the reference measurements. Hardware, caching, library versions, and concurrent load can change latency and memory relative to the GH200 values.

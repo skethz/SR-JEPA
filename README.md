@@ -17,7 +17,7 @@
 
 ## ⚙️ Installation
 
-Python 3.11 or newer and PyTorch 2.9.1 are supported by the release interfaces. A CUDA-enabled NVIDIA GPU is recommended; FP32 CPU inference is also available.
+Use Python 3.11 or newer and PyTorch 2.9.1. A CUDA-enabled NVIDIA GPU is recommended; FP32 CPU inference is also available.
 
 ```bash
 git clone https://github.com/skethz/SR-JEPA.git
@@ -46,7 +46,7 @@ Weights are release assets; cloning the repository downloads the code and config
 | Classical SR | ×2, ×3, ×4 in one model | [srjepa-classical.json](configs/srjepa-classical.json) | `srjepa_classical_sr.pth` |
 | Lightweight SR | ×2, ×3, ×4 in one model | [srjepa-lightweight.json](configs/srjepa-lightweight.json) | `srjepa_lightweight_sr.pth` |
 
-Every learned checkpoint tensor is checked when loading. Byte sizes and SHA-256 hashes are recorded in the [manifest](checkpoints/manifest.json). The [checkpoint guide](docs/checkpoints.md) records the training histories and measured results of these particular weights.
+The [manifest](checkpoints/manifest.json) provides file sizes and SHA-256 hashes. See [checkpoint details and scores](docs/checkpoints.md) for the downloadable weights.
 
 ## 🔧 Inference and Evaluation
 
@@ -108,7 +108,7 @@ torchrun --standalone --nproc_per_node=8 -m tools.train \
 | Gradient control | 10% latent-gradient ratio cap; cosine threshold −0.1 |
 | Precision | BF16 autocast with FP32 parameters |
 
-The [training guide](docs/training.md) covers data layout, resuming, validation, and the lightweight configuration. These are portable joint-training recipes. The downloaded reference weights have separate pixel/SWT training histories, documented in [checkpoint details](docs/checkpoints.md).
+The [training guide](docs/training.md) covers data layout, resuming, validation, and the lightweight configuration. The downloaded checkpoints use a different L1/SWT training recipe; see [checkpoint details](docs/checkpoints.md).
 
 ## 📊 Results
 

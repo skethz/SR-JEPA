@@ -1,6 +1,6 @@
 # Training SR-JEPA
 
-Run all commands from the repository root. `tools.train` wraps the existing scale-balanced trainer; it supports a single GPU and PyTorch distributed data parallel.
+Run all commands from the repository root. `tools.train` supports a single GPU and PyTorch distributed data parallel.
 
 ## Data
 
@@ -60,6 +60,6 @@ Runs are saved under `runs/<task>/`, including option snapshots, logs, student a
 
 Use `--max-steps` for a short execution check. Because the total step count also defines the EMA/cosine horizon, this is not an exact prefix of a full run. `--compile true` optionally enables compilation; the portable defaults use eager execution.
 
-## Reference checkpoint provenance
+## Pretrained checkpoints
 
-The joint-training configs describe the JEPA recipe and are not the historical training snapshots of the downloadable weights. The reference classical/lightweight models were trained with L1 plus SWT under different schedules. See [checkpoint details](checkpoints.md).
+The downloadable checkpoints use L1 plus SWT and different training schedules from these JEPA configs. See [checkpoint details](checkpoints.md).
